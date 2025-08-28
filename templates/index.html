@@ -1,0 +1,66 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пример страницы</title>
+</head>
+<body>
+
+    <!-- ======= Форма обратной связи ======= -->
+    <h2>Форма обратной связи</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label>Ваш отзыв:</label><br>
+        <textarea name="feedback" rows="4" cols="30"></textarea><br><br>
+        <button type="submit">Отправить</button>
+    </form>
+
+    {% if message %}
+        <p style="color: green; font-weight: bold;">{{ message }}</p>
+    {% endif %}
+
+    <hr>
+
+    <!-- ======= Таблица товаров ======= -->
+    <h2>Список товаров</h2>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Название</th>
+            <th>Цена</th>
+        </tr>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }} ₽</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <!-- ======= Профиль пользователя ======= -->
+    <h2>Профиль пользователя</h2>
+    <p><strong>Имя пользователя:</strong> {{ username }}</p>
+    <p><strong>Email:</strong> {{ email }}</p>
+
+    {% if is_active %}
+        <p style="color: green;">Аккаунт активен</p>
+    {% else %}
+        <p style="color: red;">Аккаунт заблокирован</p>
+    {% endif %}
+
+    <hr>
+
+    <!-- ======= Оценка по баллам ======= -->
+    <h2>Результат</h2>
+    {% if score >= 90 %}
+        <p style="color: green;">Отлично</p>
+    {% elif score >= 70 %}
+        <p style="color: blue;">Хорошо</p>
+    {% elif score >= 50 %}
+        <p style="color: orange;">Удовлетворительно</p>
+    {% else %}
+        <p style="color: red;">Неудовлетворительно</p>
+    {% endif %}
+
+</body>
+</html>
